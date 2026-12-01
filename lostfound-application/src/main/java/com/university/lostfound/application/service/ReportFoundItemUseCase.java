@@ -1,9 +1,28 @@
+
 package com.university.lostfound.application.service;
 
 import com.university.lostfound.domain.model.FoundItem;
 
 public class ReportFoundItemUseCase {
-    public FoundItem execute(int id, String name, String description, String location) {
-        return new FoundItem(id, name, description, location);
+
+    public FoundItem execute(
+            int itemId,
+            String itemName,
+            String description,
+            String category,
+            String location,
+            String dateFound,
+            int reportedBy) {
+
+        return new FoundItem(
+                itemId,
+                itemName,
+                description,
+                category,
+                location,
+                dateFound,
+                reportedBy
+        );
     }
 }
+

@@ -1,11 +1,72 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.university.lostfound.presentation.controller.LoginController"
-      spacing="15" alignment="CENTER">
-    <Label text="University Lost and Found Management System"
-           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
-    <Label text="login-view"/>
-</VBox>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.university.lostfound.presentation.controller.LoginController"
+           style="-fx-background-color: #eef2f7;">
+
+    <VBox alignment="CENTER"
+          spacing="18"
+          maxWidth="400"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 12;
+                 -fx-padding: 35;">
+
+        <Label text="UNIVERSITY LOST AND FOUND"
+               style="-fx-font-size: 21px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #183153;"/>
+
+        <Label text="Management System"
+               style="-fx-font-size: 14px;
+                      -fx-text-fill: #64748b;"/>
+
+        <Separator/>
+
+        <Label text="Welcome Back"
+               style="-fx-font-size: 24px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #183153;"/>
+
+        <Label text="Sign in to your account"
+               style="-fx-text-fill: #64748b;"/>
+
+        <VBox spacing="7">
+            <Label text="Email Address"/>
+            <TextField fx:id="emailField"
+                       promptText="Enter your email"
+                       prefHeight="42"/>
+        </VBox>
+
+        <VBox spacing="7">
+            <Label text="Password"/>
+            <PasswordField fx:id="passwordField"
+                           promptText="Enter your password"
+                           prefHeight="42"/>
+        </VBox>
+
+        <Label fx:id="messageLabel"
+               text=""
+               style="-fx-text-fill: #dc2626;"/>
+
+        <Button text="LOGIN"
+                onAction="#handleLogin"
+                maxWidth="Infinity"
+                prefHeight="45"
+                style="-fx-background-color: #183153;
+                       -fx-text-fill: white;
+                       -fx-font-size: 15px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 6;"/>
+
+        <Label text="University Lost and Found System"
+               style="-fx-font-size: 11px;
+                      -fx-text-fill: #94a3b8;"/>
+
+    </VBox>
+</StackPane>
