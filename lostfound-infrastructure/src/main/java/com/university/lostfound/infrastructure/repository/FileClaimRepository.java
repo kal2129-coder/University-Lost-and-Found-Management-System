@@ -1,5 +1,4 @@
-
-package com.university.lostfound.infrastructure.repository;
+package main.java.com.university.lostfound.infrastructure.repository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,5 +19,4 @@ public class FileClaimRepository implements ClaimRepository {
         return new ArrayList<>(claims);
     }
 }
-
 

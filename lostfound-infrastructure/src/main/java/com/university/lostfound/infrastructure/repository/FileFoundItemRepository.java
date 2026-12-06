@@ -4,8 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import com.university.lostfound.domain.model.FoundItem;
+import com.university.lostfound.application.repository.FoundItemRepository;
 
-public class FileFoundItemRepository {
+public class FileFoundItemRepository implements FoundItemRepository {
 
     private final List<FoundItem> items = new ArrayList<>();
 
