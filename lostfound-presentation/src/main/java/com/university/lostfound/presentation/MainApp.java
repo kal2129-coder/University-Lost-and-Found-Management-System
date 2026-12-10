@@ -12,7 +12,7 @@ public class MainApp extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-            getClass().getResource("login-view.fxml")
+                getClass().getResource("login-view.fxml")
         );
 
         Scene scene = new Scene(loader.load(), 900, 600);
