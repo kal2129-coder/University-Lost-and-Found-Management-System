@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.university.lostfound.presentation.controller.DashboardController"
+            prefWidth="1200" prefHeight="800"
+            style="-fx-background-color: #f4f7fb;">
+
+    <!-- TOP HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #17365d; -fx-padding: 20;">
+            <Label text="UNIVERSITY LOST &amp; FOUND"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" text="Welcome!"
+                   style="-fx-font-size: 16px; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox spacing="16" prefWidth="225"
+              style="-fx-background-color: #203b5c; -fx-padding: 22;">
+
+            <Label text="MAIN MENU"
+                   style="-fx-text-fill: #a9c4e5; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <Button text="Dashboard" onAction="#handleBack" maxWidth="Infinity"/>
+            <Button text="Report Lost Item" onAction="#showLostItems" maxWidth="Infinity"/>
+            <Button text="Report Found Item" onAction="#showFoundItems" maxWidth="Infinity"/>
+            <Button text="Search Items" onAction="#showSearch" maxWidth="Infinity"/>
+            <Button text="My Claims" onAction="#showClaims" maxWidth="Infinity"/>
+            <Button text="Logout" onAction="#handleLogout"
+        maxWidth="Infinity"
+        style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Logout" onAction="#handleLogout"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: #f4f7fb; -fx-background-color: #f4f7fb;">
+
+            <VBox spacing="22" style="-fx-padding: 28;">
+
+                <VBox spacing="5">
+                    <Label text="Student Dashboard"
+                           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #17365d;"/>
+                    <Label fx:id="roleLabel" text="STUDENT"
+                           style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                    <Label text="Welcome! Here is an overview of your lost and found activities."
+                           style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                </VBox>
+
+                <!-- STATISTICS -->
+                <GridPane hgap="15" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+
+                    <VBox spacing="10" GridPane.columnIndex="0"
+                          style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18;">
+                        <Label text="MY LOST REPORTS"
+                               style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                        <Label fx:id="lostCountLabel" text="0"
+                               style="-fx-text-fill: #2563eb; -fx-font-size: 30px; -fx-font-weight: bold;"/>
+                    </VBox>
+
+                    <VBox spacing="10" GridPane.columnIndex="1"
+                          style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18;">
+                        <Label text="MY FOUND REPORTS"
+                               style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                        <Label fx:id="foundCountLabel" text="0"
+                               style="-fx-text-fill: #16a34a; -fx-font-size: 30px; -fx-font-weight: bold;"/>
+                    </VBox>
+
+                    <VBox spacing="10" GridPane.columnIndex="2"
+                          style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18;">
+                        <Label text="MY CLAIMS"
+                               style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                        <Label fx:id="claimsCountLabel" text="0"
+                               style="-fx-text-fill: #d97706; -fx-font-size: 30px; -fx-font-weight: bold;"/>
+                    </VBox>
+
+                    <VBox spacing="10" GridPane.columnIndex="3"
+                          style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18;">
+                        <Label text="APPROVED CLAIMS"
+                               style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                        <Label fx:id="approvedCountLabel" text="0"
+                               style="-fx-text-fill: #7c3aed; -fx-font-size: 30px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- RECENT ITEMS -->
+                <VBox spacing="12"
+                      style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18;">
+                    <Label text="Recently Reported Items"
+                           style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #17365d;"/>
+
+                    <TableView fx:id="recentItemsTable" prefHeight="220">
+                        <columns>
+                            <TableColumn fx:id="itemNameColumn" text="Item Name" prefWidth="150"/>
+                            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="110"/>
+                            <TableColumn fx:id="typeColumn" text="Type" prefWidth="90"/>
+                            <TableColumn fx:id="locationColumn" text="Location" prefWidth="150"/>
+                            <TableColumn fx:id="dateColumn" text="Report Date" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- RECENT CLAIMS -->
+                <VBox spacing="12"
+                      style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18;">
+                    <Label text="My Recent Claims"
+                           style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #17365d;"/>
+
+                    <TableView fx:id="recentClaimsTable" prefHeight="200">
+                        <columns>
+                            <TableColumn fx:id="claimItemColumn" text="Item Name" prefWidth="200"/>
+                            <TableColumn fx:id="claimStatusColumn" text="Claim Status" prefWidth="150"/>
+                            <TableColumn fx:id="claimDateColumn" text="Claim Date" prefWidth="150"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <Label fx:id="messageLabel"
+                       wrapText="true"
+                       style="-fx-text-fill: #dc2626; -fx-font-size: 13px;"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

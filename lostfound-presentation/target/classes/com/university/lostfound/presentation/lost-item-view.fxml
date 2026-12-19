@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.university.lostfound.presentation.controller.LostItemController"
+      spacing="18"
+      alignment="CENTER"
+      style="-fx-background-color: #eef2f7;">
+
+    <padding>
+        <Insets top="25" right="40" bottom="25" left="40"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" maxWidth="650" spacing="15">
+        <Button text="← Dashboard"
+                onAction="#handleBack"
+                style="-fx-background-color: #64748b; -fx-text-fill: white; -fx-background-radius: 6;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Logout"
+                onAction="#handleLogout"
+                style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-background-radius: 6;"/>
+    </HBox>
+
+    <!-- Title -->
+    <Label text="Report Lost Item"
+           style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+
+    <Label text="Enter the details of the item you lost."
+           style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+
+    <!-- Form -->
+    <VBox spacing="12"
+          maxWidth="500"
+          style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25;">
+
+        <Label text="Item Name"/>
+        <TextField fx:id="itemNameField"
+                   promptText="Enter item name"/>
+
+        <Label text="Description"/>
+        <TextArea fx:id="descriptionField"
+                  promptText="Describe the lost item"
+                  prefRowCount="3"
+                  wrapText="true"/>
+
+        <Label text="Category"/>
+        <ComboBox fx:id="categoryComboBox"
+                  promptText="Select category"
+                  maxWidth="Infinity"/>
+
+        <Label text="Last Seen Location"/>
+        <TextField fx:id="locationField"
+                   promptText="Where did you last see it?"/>
+
+        <Label text="Date Lost"/>
+        <DatePicker fx:id="reportDatePicker"
+                    maxWidth="Infinity"/>
+
+        <Button text="Submit Lost Item"
+                onAction="#handleSubmit"
+                maxWidth="Infinity"
+                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 12;"/>
+
+        <Label fx:id="messageLabel"
+               wrapText="true"
+               style="-fx-text-fill: #15803d; -fx-font-size: 13px;"/>
+
+    </VBox>
+
+</VBox>

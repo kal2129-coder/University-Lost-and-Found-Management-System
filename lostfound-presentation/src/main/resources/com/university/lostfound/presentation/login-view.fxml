@@ -1,11 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.university.lostfound.presentation.controller.LoginController"
-      spacing="15" alignment="CENTER">
-    <Label text="University Lost and Found Management System"
-           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
-    <Label text="login-view"/>
-</VBox>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.university.lostfound.presentation.controller.LoginController"
+           style="-fx-background-color: #ffffff;">
+
+    <VBox alignment="CENTER" spacing="18" maxWidth="500">
+        <padding>
+            <Insets top="35" right="35" bottom="35" left="35"/>
+        </padding>
+
+        <Label text="UNIVERSITY LOST AND FOUND"
+               style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+
+        <Label text="Management System"
+               style="-fx-font-size: 18px; -fx-text-fill: #64748b;"/>
+
+        <Separator/>
+
+        <Label text="Welcome Back"
+               style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #183153;"/>
+
+        <VBox spacing="8">
+            <Label text="Email Address" style="-fx-font-size: 16px;"/>
+            <TextField fx:id="emailField"
+                       promptText="Enter your email address"
+                       prefHeight="55"
+                       style="-fx-font-size: 16px;"/>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label text="Password" style="-fx-font-size: 16px;"/>
+
+            <StackPane>
+                <PasswordField fx:id="passwordField"
+                               promptText="Enter your password"
+                               prefHeight="55"
+                               style="-fx-font-size: 16px;"/>
+
+                <TextField fx:id="visiblePasswordField"
+                           promptText="Enter your password"
+                           prefHeight="55"
+                           managed="false"
+                           visible="false"
+                           style="-fx-font-size: 16px;"/>
+            </StackPane>
+
+            <CheckBox fx:id="showPasswordCheckBox"
+                      text="Show Password"
+                      style="-fx-font-size: 14px; -fx-text-fill: #475569;"/>
+        </VBox>
+
+        <Label fx:id="messageLabel"
+               wrapText="true"
+               style="-fx-text-fill: #dc2626; -fx-font-size: 14px;"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <Button text="LOGIN"
+                onAction="#handleLogin"
+                maxWidth="Infinity"
+                prefHeight="60"
+                style="-fx-background-color: #183153; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; -fx-background-radius: 6;"/>
+
+        <Label text="Don't have an account?"
+               style="-fx-font-size: 16px; -fx-text-fill: #64748b;"/>
+
+        <Button text="CREATE ACCOUNT"
+                onAction="#handleRegister"
+                maxWidth="Infinity"
+                prefHeight="55"
+                style="-fx-background-color: #e2e8f0; -fx-text-fill: #183153; -fx-font-size: 18px; -fx-font-weight: bold; -fx-background-radius: 6;"/>
+
+    </VBox>
+</StackPane>

@@ -1,0 +1,4 @@
+com\university\lostfound\domain\model\FoundItem.class
+com\university\lostfound\domain\model\ItemStatus.class
+com\university\lostfound\domain\model\LostItem.class
+com\university\lostfound\domain\service\LostFoundService.class

@@ -1,0 +1,5 @@
+com\university\lostfound\application\service\ManageItemUseCase.class
+com\university\lostfound\application\service\ClaimItemUseCase.class
+com\university\lostfound\application\service\ReportLostItemUseCase.class
+com\university\lostfound\application\service\SearchItemUseCase.class
+com\university\lostfound\application\service\ReportFoundItemUseCase.class

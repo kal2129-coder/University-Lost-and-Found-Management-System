@@ -1,0 +1,4 @@
+com\university\lostfound\infrastructure\database\DatabaseConnection.class
+com\university\lostfound\infrastructure\storage\FileStorage.class
+com\university\lostfound\infrastructure\repository\FileLostItemRepository.class
+com\university\lostfound\infrastructure\repository\FileFoundItemRepository.class

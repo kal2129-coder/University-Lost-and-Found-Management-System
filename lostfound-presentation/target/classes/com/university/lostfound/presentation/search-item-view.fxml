@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.university.lostfound.presentation.controller.SearchItemController"
+      spacing="15"
+      style="-fx-background-color: #eef2f7;">
+
+    <padding>
+        <Insets top="20" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+
+        <Button text="← Back to Dashboard"
+                onAction="#handleBack"
+                style="-fx-background-color: #1e3a5f;
+                       -fx-text-fill: white;
+                       -fx-font-size: 14px;
+                       -fx-padding: 10 15;"/>
+
+        <Label text="SEARCH ITEMS"
+               style="-fx-font-size: 25px;
+                      -fx-font-weight: bold;"/>
+    </HBox>
+
+    <HBox spacing="10">
+
+        <TextField fx:id="searchField"
+                   promptText="Search item name, description or location"
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="Search"
+                onAction="#handleSearch"
+                style="-fx-background-color: #2563eb;
+                       -fx-text-fill: white;"/>
+
+        <Button text="Clear"
+                onAction="#handleClear"/>
+    </HBox>
+
+    <HBox spacing="15">
+
+        <ComboBox fx:id="categoryComboBox"
+                  promptText="Category"
+                  prefWidth="220"/>
+
+        <ComboBox fx:id="typeComboBox"
+                  promptText="Item Type"
+                  prefWidth="220"/>
+    </HBox>
+
+    <TableView fx:id="itemTable" VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="idColumn"
+                         text="ID" prefWidth="60"/>
+
+            <TableColumn fx:id="nameColumn"
+                         text="Item Name" prefWidth="180"/>
+
+            <TableColumn fx:id="categoryColumn"
+                         text="Category" prefWidth="130"/>
+
+            <TableColumn fx:id="locationColumn"
+                         text="Location" prefWidth="170"/>
+
+            <TableColumn fx:id="typeColumn"
+                         text="Type" prefWidth="100"/>
+
+            <TableColumn fx:id="statusColumn"
+                         text="Status" prefWidth="100"/>
+
+        </columns>
+
+    </TableView>
+
+    <Label fx:id="messageLabel"
+           text="Search for lost or found items."/>
+
+</VBox>
