@@ -1,4 +1,13 @@
+# Maven generated files
 target/
 **/target/
-.vscode/
+
+# Java compiled files
 *.class
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+javafx-error.txt
