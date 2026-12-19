@@ -1,7 +1,9 @@
-
 package com.university.lostfound.presentation.controller;
 
+import com.university.lostfound.application.service.ClaimItemUseCase;
+import com.university.lostfound.domain.model.Claim;
 import com.university.lostfound.infrastructure.database.DatabaseConnection;
+import com.university.lostfound.infrastructure.repository.MySQLClaimRepository;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -24,19 +26,23 @@ public class ClaimController {
     private TextArea descriptionField;
 
     @FXML
+    private TextArea proofOfOwnershipField;
+
+    @FXML
     private Label messageLabel;
 
     private int loggedInUserId;
     private String loggedInUserName;
     private String loggedInUserRole;
 
-    // Receive logged-in user ID
+    private final ClaimItemUseCase claimItemUseCase =
+            new ClaimItemUseCase(new MySQLClaimRepository());
+
     public void setLoggedInUserId(int userId) {
         this.loggedInUserId = userId;
         loadFoundItems();
     }
 
-    // Receive complete user information
     public void setUserDetails(
             int userId,
             String fullName,
@@ -49,17 +55,14 @@ public class ClaimController {
         loadFoundItems();
     }
 
-    // Initialize controller
     @FXML
     public void initialize() {
-
         itemComboBox.setItems(
                 FXCollections.observableArrayList()
         );
-
     }
 
-    // Load available found items
+    // Load available found items.
     private void loadFoundItems() {
 
         itemComboBox.getItems().clear();
@@ -97,13 +100,10 @@ public class ClaimController {
             }
 
             if (itemComboBox.getItems().isEmpty()) {
-
                 messageLabel.setText(
                         "No available found items to claim."
                 );
-
             } else {
-
                 messageLabel.setText(
                         itemComboBox.getItems().size()
                                 + " found item(s) available."
@@ -120,97 +120,67 @@ public class ClaimController {
         }
     }
 
-    // Submit claim request
+    // Submit a claim through the Application use case.
     @FXML
     private void handleSubmit() {
 
-        ItemOption selectedItem = itemComboBox.getValue();
-
-        String description =
-                descriptionField.getText().trim();
-
-        // Validate logged-in user
         if (loggedInUserId <= 0) {
-
             messageLabel.setText(
                     "Please log in again."
             );
-
             return;
         }
 
-        // Validate selected item and description
-        if (selectedItem == null || description.isEmpty()) {
+        ItemOption selectedItem = itemComboBox.getValue();
 
+        String description = descriptionField.getText() == null
+                ? ""
+                : descriptionField.getText().trim();
+
+        String proof = proofOfOwnershipField.getText() == null
+                ? ""
+                : proofOfOwnershipField.getText().trim();
+
+        if (selectedItem == null) {
             messageLabel.setText(
-                    "Please select an item and explain your claim."
+                    "Please select the found item."
             );
-
             return;
         }
 
-        // Validate description length
         if (description.length() < 10) {
-
             messageLabel.setText(
-                    "Please provide at least 10 characters."
+                    "Claim description must contain at least 10 characters."
             );
-
             return;
         }
 
-        String sql = """
-                INSERT INTO claims
-                (item_id, user_id, claim_description, status)
+        if (proof.length() < 10) {
+            messageLabel.setText(
+                    "Proof of ownership must contain at least 10 characters."
+            );
+            return;
+        }
 
-                SELECT i.item_id, ?, ?, 'PENDING'
+        try {
 
-                FROM items i
-
-                WHERE i.item_id = ?
-                  AND i.report_type = 'FOUND'
-                  AND i.status = 'FOUND'
-                  AND i.reported_by <> ?
-
-                  AND NOT EXISTS (
-                      SELECT 1
-                      FROM claims c
-                      WHERE c.item_id = i.item_id
-                        AND c.user_id = ?
-                        AND c.status = 'PENDING'
-                  )
-                """;
-
-        try (Connection connection =
-                     DatabaseConnection.getConnection();
-
-             PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
-
-            statement.setInt(1, loggedInUserId);
-
-            statement.setString(2, description);
-
-            statement.setInt(
-                    3,
-                    selectedItem.getItemId()
+            Claim claim = new Claim(
+                    selectedItem.getItemId(),
+                    loggedInUserId,
+                    description,
+                    proof
             );
 
-            statement.setInt(4, loggedInUserId);
+            boolean saved = claimItemUseCase.execute(claim);
 
-            statement.setInt(5, loggedInUserId);
-
-            int result = statement.executeUpdate();
-
-            if (result == 1) {
+            if (saved) {
 
                 messageLabel.setText(
-                        "Claim submitted successfully! "
-                                + "Status: PENDING."
+                        "Claim submitted successfully! Status: PENDING."
                 );
 
                 descriptionField.clear();
-
+                proofOfOwnershipField.clear();
                 itemComboBox.setValue(null);
 
                 loadFoundItems();
@@ -218,11 +188,14 @@ public class ClaimController {
             } else {
 
                 messageLabel.setText(
-                        "Claim not submitted. The item may be "
-                                + "unavailable or you already have "
-                                + "a pending claim."
+                        "Claim not submitted. The item may be unavailable "
+                                + "or you already have a pending claim."
                 );
             }
+
+        } catch (IllegalArgumentException e) {
+
+            messageLabel.setText(e.getMessage());
 
         } catch (Exception e) {
 
@@ -234,7 +207,7 @@ public class ClaimController {
         }
     }
 
-    // Return to dashboard
+    // Return to the dashboard.
     @FXML
     private void handleBack() {
 
@@ -278,15 +251,12 @@ public class ClaimController {
         }
     }
 
-    // Item representation for ComboBox
+    // Representation of an item in the ComboBox.
     public static class ItemOption {
 
         private final int itemId;
-
         private final String itemName;
-
         private final String category;
-
         private final String location;
 
         public ItemOption(
@@ -307,7 +277,6 @@ public class ClaimController {
 
         @Override
         public String toString() {
-
             return itemName
                     + " - " + category
                     + " (" + location + ")";
