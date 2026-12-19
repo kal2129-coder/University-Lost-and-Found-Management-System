@@ -8,7 +8,7 @@ public class Claim {
     private int claimId;
     private int itemId;
     private int userId;
-    private String description;
+    private String claimDescription;
     private LocalDate claimDate;
     private String status;
 
@@ -19,9 +19,20 @@ public class Claim {
         this.claimId = claimId;
         this.itemId = itemId;
         this.userId = userId;
-        this.description = description;
+        this.claimDescription = description;
         this.claimDate = claimDate;
         this.status = status;
+    }
+
+    public Claim(int claimId, int itemId, int userId,
+                 String claimDescription) {
+
+        this.claimId = claimId;
+        this.itemId = itemId;
+        this.userId = userId;
+        this.claimDescription = claimDescription;
+        this.claimDate = null;
+        this.status = "PENDING";
     }
 
     public int getClaimId() {
@@ -37,15 +48,23 @@ public class Claim {
     }
 
     public String getDescription() {
-        return description;
+        return claimDescription;
     }
 
     public LocalDate getClaimDate() {
         return claimDate;
     }
 
+    public String getClaimDescription() {
+        return claimDescription;
+    }
+
     public String getStatus() {
         return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
 

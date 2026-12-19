@@ -1,4 +1,3 @@
-
 package com.university.lostfound.presentation.controller;
 
 import com.university.lostfound.infrastructure.database.DatabaseConnection;
@@ -36,7 +35,6 @@ public class LoginController {
     @FXML
     private Label messageLabel;
 
-    // Show or hide password
     @FXML
     private void initialize() {
 
@@ -60,7 +58,6 @@ public class LoginController {
 
         String email = emailField.getText().trim();
 
-        // Read password from whichever field is being displayed
         String password = showPasswordCheckBox.isSelected()
                 ? visiblePasswordField.getText()
                 : passwordField.getText();

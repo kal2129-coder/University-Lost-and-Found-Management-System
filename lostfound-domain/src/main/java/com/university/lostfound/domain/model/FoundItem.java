@@ -1,4 +1,3 @@
-
 package com.university.lostfound.domain.model;
 
 import java.time.LocalDate;
@@ -10,6 +9,10 @@ public class FoundItem extends LostItem {
                      LocalDate reportDate, int reportedBy) {
 
         super(id, name, description, category, location,
-              reportDate, reportedBy);
+                reportDate, reportedBy, ItemStatus.FOUND);
+    }
+
+    public LocalDate getDateFound() {
+        return getReportDate();
     }
 }

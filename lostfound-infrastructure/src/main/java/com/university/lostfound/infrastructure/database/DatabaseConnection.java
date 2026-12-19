@@ -24,4 +24,16 @@ public class DatabaseConnection {
 
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
+
+    public static void main(String[] args) {
+
+        try (Connection connection = getConnection()) {
+            System.out.println("MySQL connection successful!");
+            System.out.println("Database: university_lost_found");
+
+        } catch (SQLException e) {
+            System.out.println("Database connection failed!");
+            e.printStackTrace();
+        }
+    }
 }

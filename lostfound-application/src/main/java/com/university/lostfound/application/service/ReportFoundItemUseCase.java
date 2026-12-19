@@ -1,4 +1,3 @@
-
 package com.university.lostfound.application.service;
 
 import com.university.lostfound.domain.model.FoundItem;
@@ -11,8 +10,13 @@ public class ReportFoundItemUseCase {
                              LocalDate reportDate, int reportedBy) {
 
         return new FoundItem(
-                id, name, description, category,
-                location, reportDate, reportedBy
+                id,
+                name,
+                description,
+                category,
+                location,
+                reportDate,
+                reportedBy
         );
     }
 }

@@ -1,4 +1,3 @@
-
 package com.university.lostfound.domain.model;
 
 import java.time.LocalDate;
@@ -18,6 +17,15 @@ public class LostItem {
                     String category, String location,
                     LocalDate reportDate, int reportedBy) {
 
+        this(itemId, itemName, description, category, location,
+                reportDate, reportedBy, ItemStatus.LOST);
+    }
+
+    protected LostItem(int itemId, String itemName, String description,
+                       String category, String location,
+                       LocalDate reportDate, int reportedBy,
+                       ItemStatus status) {
+
         this.itemId = itemId;
         this.itemName = itemName;
         this.description = description;
@@ -25,7 +33,7 @@ public class LostItem {
         this.location = location;
         this.reportDate = reportDate;
         this.reportedBy = reportedBy;
-        this.status = ItemStatus.LOST;
+        this.status = status;
     }
 
     public int getItemId() {
@@ -58,5 +66,9 @@ public class LostItem {
 
     public ItemStatus getStatus() {
         return status;
+    }
+
+    public void setStatus(ItemStatus status) {
+        this.status = status;
     }
 }
