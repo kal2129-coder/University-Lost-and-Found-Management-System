@@ -1,3 +1,4 @@
+
 package com.university.lostfound.domain.model;
 
 public class UserProfile {
@@ -32,8 +33,11 @@ public class UserProfile {
 
     public void setFullName(String fullName) {
         if (fullName == null || fullName.trim().length() < 2) {
-            throw new IllegalArgumentException("Name must contain at least 2 characters.");
+            throw new IllegalArgumentException(
+                    "Name must contain at least 2 characters."
+            );
         }
+
         this.fullName = fullName.trim();
     }
 
