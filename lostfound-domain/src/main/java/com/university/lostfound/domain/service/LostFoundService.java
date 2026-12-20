@@ -1,13 +1,21 @@
-
 package com.university.lostfound.domain.service;
 
-import com.university.lostfound.domain.model.ItemStatus;
 import com.university.lostfound.domain.model.Claim;
+import com.university.lostfound.domain.model.ItemStatus;
 
 public class LostFoundService {
 
     public boolean canClaim(ItemStatus status) {
         return status == ItemStatus.FOUND;
+    }
+
+    public boolean validateClaim(ItemStatus status, int itemId, int userId) {
+
+        if (itemId <= 0 || userId <= 0) {
+            return false;
+        }
+
+        return canClaim(status);
     }
 
     public void approveClaim(Claim claim) {

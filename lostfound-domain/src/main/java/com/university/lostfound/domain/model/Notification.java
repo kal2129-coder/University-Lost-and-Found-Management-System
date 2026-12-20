@@ -1,5 +1,5 @@
 package com.university.lostfound.domain.model;
-
+ feature/user-profile
 public class UserProfile {
 
     private int userId;
@@ -43,4 +43,8 @@ public class UserProfile {
                 && email != null && email.contains("@")
                 && role != null && !role.isBlank();
     }
+=======
+public class Notification {
+    
+main
 }

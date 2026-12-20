@@ -1,4 +1,3 @@
-
 package com.university.lostfound.infrastructure.database;
 
 import java.sql.Connection;
@@ -10,7 +9,7 @@ public class DatabaseConnection {
     private static final String URL =
             "jdbc:mysql://localhost:3306/university_lost_found";
 
-    private static final String USER = "root";
+    private static final String USER = "lostfound_app";
 
     private static final String PASSWORD =
             System.getenv("DB_PASSWORD");
@@ -18,7 +17,9 @@ public class DatabaseConnection {
     public static Connection getConnection() throws SQLException {
 
         if (PASSWORD == null || PASSWORD.isBlank()) {
-            throw new SQLException("DB_PASSWORD is not configured.");
+            throw new SQLException(
+                    "DB_PASSWORD environment variable is not configured."
+            );
         }
 
         return DriverManager.getConnection(URL, USER, PASSWORD);

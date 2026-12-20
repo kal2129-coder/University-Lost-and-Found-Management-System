@@ -2,26 +2,17 @@
 package com.university.lostfound.application.service;
 
 import com.university.lostfound.domain.model.LostItem;
+import java.time.LocalDate;
 
 public class ReportLostItemUseCase {
 
-    public LostItem execute(
-            int itemId,
-            String itemName,
-            String description,
-            String category,
-            String location,
-            String dateLost,
-            int reportedBy) {
+    public LostItem execute(int id, String name, String description,
+                            String category, String location,
+                            LocalDate reportDate, int reportedBy) {
 
         return new LostItem(
-                itemId,
-                itemName,
-                description,
-                category,
-                location,
-                dateLost,
-                reportedBy
+                id, name, description, category,
+                location, reportDate, reportedBy
         );
     }
 }
