@@ -34,8 +34,7 @@ public class UserProfile {
     public void setFullName(String fullName) {
         if (fullName == null || fullName.trim().length() < 2) {
             throw new IllegalArgumentException(
-                    "Name must contain at least 2 characters."
-            );
+                    "Name must contain at least 2 characters.");
         }
 
         this.fullName = fullName.trim();
@@ -43,8 +42,11 @@ public class UserProfile {
 
     public boolean isValid() {
         return userId > 0
-                && fullName != null && fullName.trim().length() >= 2
-                && email != null && email.contains("@")
-                && role != null && !role.isBlank();
+                && fullName != null
+                && fullName.trim().length() >= 2
+                && email != null
+                && email.contains("@")
+                && role != null
+                && !role.isBlank();
     }
 }
