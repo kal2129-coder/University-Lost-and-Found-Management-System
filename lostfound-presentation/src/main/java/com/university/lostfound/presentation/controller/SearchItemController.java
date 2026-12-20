@@ -46,27 +46,50 @@ public class SearchItemController {
     public void initialize() {
 
         categoryComboBox.getItems().addAll(
-                "All", "Electronics", "Books", "Clothing",
-                "Bags", "Documents", "Accessories", "Other"
+                "All",
+                "Electronics",
+                "Books",
+                "Clothing",
+                "Bags",
+                "Documents",
+                "Accessories",
+                "Other"
         );
 
         categoryComboBox.setValue("All");
 
-        typeComboBox.getItems().addAll("All", "LOST", "FOUND");
+        typeComboBox.getItems().addAll(
+                "All",
+                "LOST",
+                "FOUND"
+        );
+
         typeComboBox.setValue("All");
 
+        // Display the actual database item_id.
         idColumn.setCellValueFactory(
-                new PropertyValueFactory<>("itemId"));
+                new PropertyValueFactory<>("itemId")
+        );
+
         nameColumn.setCellValueFactory(
-                new PropertyValueFactory<>("itemName"));
+                new PropertyValueFactory<>("itemName")
+        );
+
         categoryColumn.setCellValueFactory(
-                new PropertyValueFactory<>("category"));
+                new PropertyValueFactory<>("category")
+        );
+
         locationColumn.setCellValueFactory(
-                new PropertyValueFactory<>("location"));
+                new PropertyValueFactory<>("location")
+        );
+
         typeColumn.setCellValueFactory(
-                new PropertyValueFactory<>("reportType"));
+                new PropertyValueFactory<>("reportType")
+        );
+
         statusColumn.setCellValueFactory(
-                new PropertyValueFactory<>("status"));
+                new PropertyValueFactory<>("status")
+        );
 
         searchItems();
     }
@@ -78,9 +101,11 @@ public class SearchItemController {
 
     @FXML
     private void handleClear() {
+
         searchField.clear();
         categoryComboBox.setValue("All");
         typeComboBox.setValue("All");
+
         searchItems();
     }
 
@@ -99,9 +124,11 @@ public class SearchItemController {
 
         if (!keyword.isEmpty()) {
             sql.append("""
-                    AND (item_name LIKE ?
-                    OR description LIKE ?
-                    OR location LIKE ?)
+                    AND (
+                        item_name LIKE ?
+                        OR description LIKE ?
+                        OR location LIKE ?
+                    )
                     """);
         }
 
@@ -113,16 +140,21 @@ public class SearchItemController {
             sql.append(" AND report_type = ?");
         }
 
-        sql.append(" ORDER BY created_at DESC");
+        // Display items by database ID: smallest ID first.
+        sql.append(" ORDER BY item_id ASC");
 
-        try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql.toString())) {
+        try (
+                Connection connection = DatabaseConnection.getConnection();
+                PreparedStatement statement =
+                        connection.prepareStatement(sql.toString())
+        ) {
 
             int index = 1;
 
             if (!keyword.isEmpty()) {
+
                 String searchValue = "%" + keyword + "%";
+
                 statement.setString(index++, searchValue);
                 statement.setString(index++, searchValue);
                 statement.setString(index++, searchValue);
@@ -138,9 +170,11 @@ public class SearchItemController {
 
             try (ResultSet result = statement.executeQuery()) {
 
-                var items = FXCollections.<ItemRow>observableArrayList();
+                var items =
+                        FXCollections.<ItemRow>observableArrayList();
 
                 while (result.next()) {
+
                     items.add(new ItemRow(
                             result.getInt("item_id"),
                             result.getString("item_name"),
@@ -152,18 +186,27 @@ public class SearchItemController {
                 }
 
                 itemTable.setItems(items);
-                messageLabel.setText(items.size() + " item(s) found.");
+
+                messageLabel.setText(
+                        items.size() + " item(s) found."
+                );
             }
 
         } catch (Exception e) {
+
             e.printStackTrace();
-            messageLabel.setText("Search failed. Check the terminal.");
+
+            messageLabel.setText(
+                    "Search failed. Check the terminal."
+            );
         }
     }
 
     @FXML
     private void handleBack() {
+
         try {
+
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(
                             "/com/university/lostfound/presentation/dashboard-view.fxml"
@@ -173,19 +216,29 @@ public class SearchItemController {
             Parent root = loader.load();
 
             DashboardController controller = loader.getController();
+
             controller.setUserDetails(
                     loggedInUserId,
                     loggedInUserName,
                     loggedInUserRole
             );
 
-            Stage stage = (Stage) messageLabel.getScene().getWindow();
+            Stage stage =
+                    (Stage) messageLabel.getScene().getWindow();
+
             stage.setScene(new Scene(root, 1100, 700));
-            stage.setTitle("University Lost and Found - Dashboard");
+
+            stage.setTitle(
+                    "University Lost and Found - Dashboard"
+            );
 
         } catch (Exception e) {
+
             e.printStackTrace();
-            messageLabel.setText("Could not return to dashboard.");
+
+            messageLabel.setText(
+                    "Could not return to dashboard."
+            );
         }
     }
 
@@ -198,8 +251,14 @@ public class SearchItemController {
         private final String reportType;
         private final String status;
 
-        public ItemRow(int itemId, String itemName, String category,
-                       String location, String reportType, String status) {
+        public ItemRow(
+                int itemId,
+                String itemName,
+                String category,
+                String location,
+                String reportType,
+                String status
+        ) {
             this.itemId = itemId;
             this.itemName = itemName;
             this.category = category;
@@ -208,11 +267,28 @@ public class SearchItemController {
             this.status = status;
         }
 
-        public int getItemId() { return itemId; }
-        public String getItemName() { return itemName; }
-        public String getCategory() { return category; }
-        public String getLocation() { return location; }
-        public String getReportType() { return reportType; }
-        public String getStatus() { return status; }
+        public int getItemId() {
+            return itemId;
+        }
+
+        public String getItemName() {
+            return itemName;
+        }
+
+        public String getCategory() {
+            return category;
+        }
+
+        public String getLocation() {
+            return location;
+        }
+
+        public String getReportType() {
+            return reportType;
+        }
+
+        public String getStatus() {
+            return status;
+        }
     }
 }

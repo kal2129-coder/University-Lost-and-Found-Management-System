@@ -29,7 +29,7 @@ public class DatabaseConnection {
 
         try (Connection connection = getConnection()) {
             System.out.println("MySQL connection successful!");
-            System.out.println("Database: university_lost_found");
+            System.out.println("Database: " + connection.getCatalog());
 
         } catch (SQLException e) {
             System.out.println("Database connection failed!");

@@ -1,4 +1,3 @@
-
 package com.university.lostfound.presentation.controller;
 
 import com.university.lostfound.infrastructure.database.DatabaseConnection;
@@ -28,10 +27,8 @@ public class AdminController {
     // Admin registration fields
     @FXML private TextField adminNameField;
     @FXML private TextField adminEmailField;
-
     @FXML private PasswordField adminPasswordField;
     @FXML private TextField visibleAdminPasswordField;
-
     @FXML private PasswordField confirmAdminPasswordField;
     @FXML private TextField visibleConfirmAdminPasswordField;
 
@@ -43,6 +40,7 @@ public class AdminController {
     @FXML private TableColumn<ClaimRow, String> claimantColumn;
     @FXML private TableColumn<ClaimRow, String> emailColumn;
     @FXML private TableColumn<ClaimRow, String> descriptionColumn;
+    @FXML private TableColumn<ClaimRow, String> proofOfOwnershipColumn;
     @FXML private TableColumn<ClaimRow, String> claimStatusColumn;
     @FXML private TableColumn<ClaimRow, Timestamp> claimDateColumn;
 
@@ -115,7 +113,6 @@ public class AdminController {
         confirmAdminPasswordField.setManaged(!show);
     }
 
-    // Get currently entered password
     private String getAdminPassword() {
         return visibleAdminPasswordField.isVisible()
                 ? visibleAdminPasswordField.getText()
@@ -128,7 +125,7 @@ public class AdminController {
                 : confirmAdminPasswordField.getText();
     }
 
-    // Configure table columns
+    // CONFIGURE TABLE COLUMNS
     private void configureTables() {
 
         claimIdColumn.setCellValueFactory(
@@ -143,6 +140,12 @@ public class AdminController {
                 new PropertyValueFactory<>("email"));
         descriptionColumn.setCellValueFactory(
                 new PropertyValueFactory<>("description"));
+
+        if (proofOfOwnershipColumn != null) {
+            proofOfOwnershipColumn.setCellValueFactory(
+                    new PropertyValueFactory<>("proofOfOwnership"));
+        }
+
         claimStatusColumn.setCellValueFactory(
                 new PropertyValueFactory<>("status"));
         claimDateColumn.setCellValueFactory(
@@ -164,7 +167,7 @@ public class AdminController {
                 new PropertyValueFactory<>("reporter"));
     }
 
-    // LOAD CLAIMS
+    // LOAD CLAIMS - OLDEST CLAIM ID FIRST
     @FXML
     public void loadClaims() {
 
@@ -177,12 +180,13 @@ public class AdminController {
                        u.full_name,
                        u.email,
                        c.claim_description,
+                       c.proof_of_ownership,
                        c.status,
                        c.created_at
                 FROM claims c
                 JOIN items i ON c.item_id = i.item_id
                 JOIN users u ON c.user_id = u.user_id
-                ORDER BY c.created_at DESC
+                ORDER BY c.claim_id ASC
                 """;
 
         try (Connection conn = DatabaseConnection.getConnection();
@@ -197,6 +201,7 @@ public class AdminController {
                         rs.getString("full_name"),
                         rs.getString("email"),
                         rs.getString("claim_description"),
+                        rs.getString("proof_of_ownership"),
                         rs.getString("status"),
                         rs.getTimestamp("created_at")
                 ));
@@ -210,7 +215,7 @@ public class AdminController {
         }
     }
 
-    // LOAD ITEMS
+    // LOAD ITEMS - SMALLEST ITEM ID FIRST
     @FXML
     public void loadItems() {
 
@@ -226,7 +231,7 @@ public class AdminController {
                        u.full_name
                 FROM items i
                 JOIN users u ON i.reported_by = u.user_id
-                ORDER BY i.created_at DESC
+                ORDER BY i.item_id ASC
                 """;
 
         try (Connection conn = DatabaseConnection.getConnection();
@@ -251,6 +256,51 @@ public class AdminController {
             showMessage("Could not load items: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    // VIEW FULL PROOF OF OWNERSHIP
+    @FXML
+    public void handleViewProof() {
+
+        ClaimRow selectedClaim =
+                claimsTable.getSelectionModel().getSelectedItem();
+
+        if (selectedClaim == null) {
+            showMessage("Please select a claim first.");
+            return;
+        }
+
+        String proof = selectedClaim.getProofOfOwnership();
+
+        if (proof == null || proof.isBlank()) {
+            showMessage(
+                    "No proof of ownership was submitted for this claim."
+            );
+            return;
+        }
+
+        TextArea proofArea = new TextArea(proof);
+        proofArea.setEditable(false);
+        proofArea.setWrapText(true);
+        proofArea.setPrefColumnCount(50);
+        proofArea.setPrefRowCount(12);
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+
+        alert.setTitle("Proof of Ownership");
+        alert.setHeaderText(
+                "Ownership Evidence - Claim #" + selectedClaim.getClaimId()
+        );
+
+        alert.setContentText(
+                "Item: " + selectedClaim.getItemName()
+                + "\nClaimant: " + selectedClaim.getClaimant()
+        );
+
+        alert.getDialogPane().setExpandableContent(proofArea);
+        alert.getDialogPane().setExpanded(true);
+
+        alert.showAndWait();
     }
 
     // APPROVE CLAIM
@@ -447,10 +497,8 @@ public class AdminController {
 
                 adminNameField.clear();
                 adminEmailField.clear();
-
                 adminPasswordField.clear();
                 visibleAdminPasswordField.clear();
-
                 confirmAdminPasswordField.clear();
                 visibleConfirmAdminPasswordField.clear();
             }
@@ -532,18 +580,22 @@ public class AdminController {
         private final String claimant;
         private final String email;
         private final String description;
+        private final String proofOfOwnership;
         private final String status;
         private final Timestamp claimDate;
 
         public ClaimRow(int claimId, int itemId, String itemName,
                         String claimant, String email, String description,
-                        String status, Timestamp claimDate) {
+                        String proofOfOwnership, String status,
+                        Timestamp claimDate) {
+
             this.claimId = claimId;
             this.itemId = itemId;
             this.itemName = itemName;
             this.claimant = claimant;
             this.email = email;
             this.description = description;
+            this.proofOfOwnership = proofOfOwnership;
             this.status = status;
             this.claimDate = claimDate;
         }
@@ -554,6 +606,7 @@ public class AdminController {
         public String getClaimant() { return claimant; }
         public String getEmail() { return email; }
         public String getDescription() { return description; }
+        public String getProofOfOwnership() { return proofOfOwnership; }
         public String getStatus() { return status; }
         public Timestamp getClaimDate() { return claimDate; }
     }
@@ -572,6 +625,7 @@ public class AdminController {
         public ItemRow(int itemId, String itemName, String itemType,
                        String category, String location, String status,
                        String reporter) {
+
             this.itemId = itemId;
             this.itemName = itemName;
             this.itemType = itemType;

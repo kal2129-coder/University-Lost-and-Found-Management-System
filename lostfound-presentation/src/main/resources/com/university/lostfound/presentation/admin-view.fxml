@@ -92,6 +92,10 @@
                                      text="Claim Description"
                                      prefWidth="230"/>
 
+                        <TableColumn fx:id="proofOfOwnershipColumn"
+                                     text="Proof of Ownership"
+                                     prefWidth="250"/>
+
                         <TableColumn fx:id="claimStatusColumn"
                                      text="Status"
                                      prefWidth="100"/>
@@ -108,7 +112,14 @@
 
                 </TableView>
 
+                <!-- CLAIM MANAGEMENT BUTTONS -->
                 <HBox alignment="CENTER_RIGHT" spacing="12">
+
+                    <Button text="View Full Proof"
+                            onAction="#handleViewProof"
+                            style="-fx-background-color: #2563eb;
+                                   -fx-text-fill: white;
+                                   -fx-font-weight: bold;"/>
 
                     <Button text="Approve Claim"
                             onAction="#handleApproveClaim"

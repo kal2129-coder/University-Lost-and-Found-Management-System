@@ -5,12 +5,12 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.university.lostfound.presentation.controller.ClaimController"
             fitToWidth="true"
             style="-fx-background-color: #eef2f7;">
 
     <content>
-        <VBox fx:controller="com.university.lostfound.presentation.controller.ClaimController"
-              alignment="CENTER"
+        <VBox alignment="CENTER"
               spacing="18"
               style="-fx-background-color: #eef2f7;"
               maxWidth="700">
