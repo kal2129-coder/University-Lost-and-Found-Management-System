@@ -3,46 +3,89 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.university.lostfound.presentation.controller.ClaimController"
-      spacing="15"
-      alignment="CENTER"
-      style="-fx-background-color: #eef2f7;">
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.university.lostfound.presentation.controller.ClaimController"
+            fitToWidth="true"
+            style="-fx-background-color: #eef2f7;">
 
-    <padding>
-        <Insets top="30" right="40" bottom="30" left="40"/>
-    </padding>
+    <content>
+        <VBox alignment="CENTER"
+              spacing="18"
+              style="-fx-background-color: #eef2f7;"
+              maxWidth="700">
 
-    <Button text="← Back to Dashboard"
-            onAction="#handleBack"
-            maxWidth="400"
-            style="-fx-background-color: #64748b;
-                   -fx-text-fill: white;"/>
+            <padding>
+                <Insets top="35" right="35" bottom="35" left="35"/>
+            </padding>
 
-    <Label text="SUBMIT ITEM CLAIM"
-           style="-fx-font-size: 25px; -fx-font-weight: bold;"/>
+            <Label text="Claim a Found Item"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
 
-    <Label text="Select the found item you believe belongs to you."
-           wrapText="true"/>
+            <Label text="Select the item you believe belongs to you."
+                   wrapText="true"
+                   style="-fx-font-size: 14px; -fx-text-fill: #475569;"/>
 
-    <ComboBox fx:id="itemComboBox"
-              promptText="Select Found Item"
-              maxWidth="400"/>
+            <VBox spacing="7" maxWidth="600">
+                <Label text="Select Found Item"
+                       style="-fx-font-weight: bold;"/>
 
-    <TextArea fx:id="descriptionField"
-              promptText="Explain why this item belongs to you. Include identifying details."
-              prefRowCount="5"
-              maxWidth="400"
-              wrapText="true"/>
+                <ComboBox fx:id="itemComboBox"
+                          promptText="Choose a found item"
+                          maxWidth="Infinity"
+                          prefHeight="42"/>
+            </VBox>
 
-    <Button text="Submit Claim"
-            onAction="#handleSubmit"
-            maxWidth="400"
-            style="-fx-background-color: #2563eb;
-                   -fx-text-fill: white;"/>
+            <VBox spacing="7" maxWidth="600">
+                <Label text="Claim Description"
+                       style="-fx-font-weight: bold;"/>
 
-    <Label fx:id="messageLabel"
-           wrapText="true"/>
+                <Label text="Explain why you believe this item belongs to you."
+                       wrapText="true"
+                       style="-fx-text-fill: #64748b;"/>
 
-</VBox>
+                <TextArea fx:id="descriptionField"
+                          promptText="Describe when and where you lost the item..."
+                          prefRowCount="4"
+                          wrapText="true"/>
+            </VBox>
+
+            <VBox spacing="7" maxWidth="600">
+                <Label text="Proof of Ownership"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label text="Give identifying details such as serial number, model, sticker, unique marks, or private details only the owner would know."
+                       wrapText="true"
+                       style="-fx-text-fill: #64748b;"/>
+
+                <TextArea fx:id="proofOfOwnershipField"
+                          promptText="Describe details that can prove the item is yours..."
+                          prefRowCount="4"
+                          wrapText="true"/>
+            </VBox>
+
+            <Label fx:id="messageLabel"
+                   text=""
+                   wrapText="true"
+                   maxWidth="600"
+                   style="-fx-text-fill: #2563eb; -fx-font-weight: bold;"/>
+
+            <HBox alignment="CENTER"
+                  spacing="15">
+
+                <Button text="Submit Claim"
+                        onAction="#handleSubmit"
+                        prefWidth="150"
+                        prefHeight="40"
+                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                <Button text="Back to Dashboard"
+                        onAction="#handleBack"
+                        prefWidth="170"
+                        prefHeight="40"
+                        style="-fx-background-color: #64748b; -fx-text-fill: white;"/>
+            </HBox>
+
+        </VBox>
+    </content>
+</ScrollPane>
